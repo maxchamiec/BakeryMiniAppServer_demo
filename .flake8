@@ -1,0 +1,25 @@
+[flake8]
+max-line-length = 120
+exclude = 
+    __pycache__,
+    .git,
+    .venv,
+    venv,
+    .nx,
+    node_modules
+ignore = 
+    # Ignore unused imports (F401) - these might be used in the future
+    F401,
+    # Ignore f-string without placeholders (F541) - these might be intentional
+    F541,
+    # Ignore unused variables (F841) - these might be used for debugging
+    F841,
+    # Ignore trailing whitespace (W291) - Black handles this
+    W291,
+    # Ignore line break before binary operator (W503) - Black handles this
+    W503
+per-file-ignores =
+    # Allow longer lines in specific files if needed
+    bot/main.py:E501
+    bot/api_server.py:E501
+    bot/parser.py:E501

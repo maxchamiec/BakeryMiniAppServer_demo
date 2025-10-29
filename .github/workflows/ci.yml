@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, develop, WebApp_Debugging, WebApp_Performance ]
+  pull_request:
+    branches: [ main, develop ]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          filter: tree:0
+          fetch-depth: 0
+
+      # This enables task distribution via Nx Cloud
+      # Run this command as early as possible, before dependencies are installed
+      # Learn more at https://nx.dev/ci/reference/nx-cloud-cli#npx-nxcloud-startcirun
+      # Connect your workspace by running "nx connect" and uncomment this line to enable task distribution
+      # - run: npx nx start-ci-run --distribute-on="3 linux-medium-js" --stop-agents-after="build"
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Set up Node.js (for Nx)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Set SHAs for Nx
+        uses: nrwl/nx-set-shas@v4
+
+      # Prepend any command with "nx-cloud record --" to record its logs to Nx Cloud
+      # - run: npx nx-cloud record -- echo Hello World
+      
+      - name: Run Nx affected tasks
+        run: npx nx affected -t lint test build
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        continue-on-error: true
+
+      # Nx Cloud recommends fixes for failures to help you get CI green faster. Learn more: https://nx.dev/ci/features/self-healing-ci
+      - name: Run Nx fix CI
+        run: npx nx fix-ci
+        if: always()
+
+      # Additional Python-specific tests
+      - name: Run Python tests
+        run: |
+          python -m pytest tests/ -v --tb=short
+        if: always()
+
+      - name: Run Python linting
+        run: |
+          python -m flake8 bot/ --max-line-length=120 --exclude=__pycache__
+        if: always()
+
+      - name: Check Python formatting
+        run: |
+          python -m black --check bot/ || echo "Code formatting issues found"
+        if: always()

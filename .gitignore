@@ -1,0 +1,143 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables and sensitive configuration
+.env
+.env.local
+.env.production
+env.production
+env.vps
+*.env
+
+# Database
+*.db
+*.sqlite3
+
+# Data files with sensitive information
+data/order_counter.json
+data/products_scraped.json
+data/modx_cache.json
+data/parser_job_control.json
+
+# Temporary files
+*.tmp
+*.temp
+
+# MCP Servers (только для локальной разработки)
+telegram-webapp-mcp/
+*-mcp/
+mcp-*/
+
+# Logs
+logs/
+*.log
+
+# Security Documentation (sensitive information)
+docs/security/
+SECURITY_INCIDENT_NOTES.md
+docs/deployment/VPS_A1_CLOUD_DEPLOYMENT_GUIDE.md
+docs/development/SERVER_CONFIG_BACKUP_2025-10-20.md
+
+# Security dashboard (contains sensitive data)
+security-dashboard/
+
+# SSH keys and sensitive files
+.ssh/
+*.pem
+*.key
+id_rsa*
+
+# Deployment scripts with sensitive data
+deploy/deploy_webhook_test.sh
+
+# Service files with sensitive paths
+bakery-parser.service
+
+# Backup files
+*.backup
+*.backup2
+
+# NX cache
+.nx/installation
+.nx/cache
+.nx/workspace-data
+
+# Cursor rules
+.cursor/rules/nx-rules.mdc
+.github/instructions/nx.instructions.md
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/

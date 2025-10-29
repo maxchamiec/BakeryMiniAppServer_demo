@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0, minimum-scale=1.0">
+        <title>Меню пекарни Дражина</title>
+        <!-- Cache control meta tags for iOS -->
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+        <meta http-equiv="Pragma" content="no-cache">
+        <meta http-equiv="Expires" content="0">
+
+        <!-- Mobile-specific cache control meta tags -->
+        <meta http-equiv="Last-Modified" content="0">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="default">
+        
+        <!-- Подключение стилей с версионированием для предотвращения кеширования -->
+        <link rel="stylesheet" href="/bot-app/main.purged.css?v=1.3.117&t=1761137245">
+        <!-- Swiper CSS -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css?v=1.3.117&t=1761137245">
+        <!-- Подключение вашего кастомного CSS файла (для переопределений, если нужно) -->
+        <link rel="stylesheet" href="/bot-app/style.css?v=1.3.117&t=1761137245">
+        <!-- Подключение Telegram Web App SDK -->
+        <script src="https://telegram.org/js/telegram-web-app.js?v=1.3.117&t=1761137245"></script>
+        
+        <!-- iOS Dark Mode Cursor Fix -->
+        <script>
+          (function () {
+            const ua = navigator.userAgent;
+            const isIOS = /iP(hone|ad|od)/.test(ua);
+            const isTelegram = /Telegram/i.test(ua) || (window.Telegram && window.Telegram.WebApp);
+            const isDark =
+              (window.Telegram?.WebApp?.colorScheme === 'dark') ||
+              (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+            if (isIOS && isTelegram && isDark) {
+              document.documentElement.classList.add('tg-ios-dark');
+            }
+          })();
+        </script>
+        
+        <!-- Service Worker removed to fix iOS twitching issues -->
+        <!-- SVG Sprite for Icons -->
+        <div style="display: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                <symbol fill="none" viewBox="0 0 11 18" id="angle-double-right" xmlns="http://www.w3.org/2000/svg"><path d="M5.737 9.299l-4.05 4.078a.406.406 0 01-.583 0l-.245-.25a.429.429 0 010-.597L4.376 9 .863 5.47a.43.43 0 010-.597l.244-.25a.406.406 0 01.584 0l4.05 4.078a.432.432 0 01-.004.598zm4.4-.598l-4.05-4.078a.406.406 0 00-.583 0l-.245.25a.43.43 0 000 .597L8.776 9l-3.513 3.53a.429.429 0 000 .597l.244.25a.406.406 0 00.584 0l4.05-4.078a.432.432 0 00-.004-.598z" fill="#000"/></symbol>
+                <symbol viewBox="0 0 18 8" id="arrow-back" xmlns="http://www.w3.org/2000/svg"><path d="M3.3 7.5L.1 4.4c-.1-.2-.1-.6 0-.8L3.3.4c.2-.2.5-.2.7 0 .2.3.2.6 0 .8L1.7 3.5h15.8v1H1.7L4 6.8c.2.2.2.5 0 .7-.2.2-.5.2-.7 0z"/></symbol>
+                <symbol fill="none" viewBox="0 0 27 33" id="cart" xmlns="http://www.w3.org/2000/svg"><path d="M4.575 9.155a.25.25 0 01.25-.248h17.8a.25.25 0 01.25.24c.029.734.062 1.608.097 2.547a572.1 572.1 0 01.245 7.713c.046 2.156.45 5.43.824 8.075.1.71.2 1.385.292 1.993a.452.452 0 01-.446.52H3.727a.451.451 0 01-.448-.503c.061-.533.128-1.122.197-1.748.283-2.552.609-5.75.771-8.248.162-2.5.249-5.655.295-8.164.015-.802.025-1.542.033-2.177zM24.948 32.25a1.768 1.768 0 001.74-2.044c-.429-2.735-1.195-7.97-1.256-10.848-.06-2.833-.247-7.823-.353-10.55a2.244 2.244 0 00-2.246-2.156H4.623c-1.24 0-2.246 1-2.26 2.238-.03 2.58-.11 7.133-.326 10.457-.224 3.445-.77 8.297-1.073 10.869a1.82 1.82 0 001.804 2.034h22.18z" fill="#fff" stroke="#fff" stroke-width=".5"/><path d="M8.834 10.1c-.095-1.384.036-3.096.64-4.528.365-.864.883-1.584 1.582-2.086.686-.494 1.61-.825 2.892-.825 1.282 0 2.21.331 2.904.826.705.505 1.23 1.226 1.602 2.09.612 1.424.76 3.123.68 4.503-.035.61.435 1.17 1.072 1.167a1 1 0 001.004-.909c.128-1.585-.027-3.595-.832-5.467-.469-1.09-1.185-2.128-2.258-2.895C17.035 1.201 15.65.75 13.948.75c-1.702 0-3.085.45-4.166 1.228-1.068.768-1.777 1.808-2.237 2.9-.796 1.886-.887 3.907-.732 5.492a.98.98 0 00.984.875c.622 0 1.078-.55 1.037-1.144z" fill="#fff" stroke="#fff" stroke-width=".5"/></symbol>
+                <symbol viewBox="0 0 512 512" id="close" xmlns="http://www.w3.org/2000/svg"><path d="M284.3 256L506.1 34.1c7.8-7.8 7.8-20.5 0-28.3-7.8-7.8-20.5-7.8-28.3 0L256 227.7 34.1 5.9C26.3-2 13.7-2 5.9 5.9s-7.8 20.5 0 28.3L227.7 256 5.9 477.9c-7.8 7.8-7.8 20.5 0 28.3 3.9 3.9 9 5.9 14.1 5.9s10.2-2 14.1-5.9L256 284.3l221.9 221.9c3.9 3.9 9 5.9 14.1 5.9s10.2-2 14.1-5.9c7.8-7.8 7.8-20.5 0-28.3L284.3 256z" fill="#303030"/></symbol>
+                <symbol id="delivery" viewBox="0 0 32 32" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><style>.awst1{fill:#b76c4b}</style><g opacity=".8"><path class="awst1" d="M30.7 19.5L28 18.2l-.9-5.2H29v-3h-2.9l.9-3.4v-.2c0-.1 0-.1-.1-.2 0-.1-.1-.1-.2-.1 0-.1-.1-.1-.2-.1H26v-.5c0-.3-.1-.6-.3-.9-.2-.3-.5-.4-.8-.5-.1-.6-.4-1.1-.8-1.5s-1-.6-1.6-.6-1.2.2-1.6.6-.8.9-.9 1.5c-.3.1-.6.3-.8.5-.1.3-.2.6-.2.9V6h-.5c-.1 0-.2 0-.2.1-.1 0-.1.1-.2.1 0 .1-.1.1-.1.2v.2l.8 3.4h-2l-1-3H5v3H1v3h2v11H1.5c-.1 0-.3.1-.4.1 0 .1-.1.3-.1.4v2c0 .1.1.3.1.4.1 0 .3.1.4.1H5c.1.8.5 1.6 1.2 2.1s1.5.9 2.3.9 1.7-.3 2.3-.9 1.1-1.3 1.2-2.1h8c.1.8.5 1.6 1.2 2.1.6.6 1.4.9 2.3.9s1.7-.3 2.3-.9c.6-.6 1.1-1.3 1.2-2.1h3.5c.1 0 .3-.1.4-.1.1-.1.1-.2.1-.4V20c0-.1 0-.2-.1-.3l-.2-.2z"/></g></symbol>
+                <symbol id="location" viewBox="0 0 32 32" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><style>.bcst0{fill:#b76c4b}</style><path class="bcst0" d="M16 0c6.2 0 11.2 5 11.2 11.2 0 2.1-.6 4.1-1.7 5.9l-8.9 14.4c-.2.3-.5.4-.8.4-.3 0-.6-.2-.8-.5L6.3 17c-1-1.7-1.6-3.7-1.6-5.8C4.8 5 9.8 0 16 0zM7.9 16.1l7.9 13.2L24 16.2c.9-1.5 1.4-3.2 1.4-4.9 0-5.2-4.2-9.4-9.4-9.4s-9.4 4.2-9.4 9.4c0 1.6.5 3.3 1.3 4.8z"/><path class="bcst0" d="M16 5.6c3.1 0 5.6 2.5 5.6 5.6s-2.5 5.6-5.6 5.6c-3.2 0-5.6-2.6-5.6-5.6 0-3.1 2.5-5.6 5.6-5.6zm0 9.4c2.1 0 3.8-1.7 3.8-3.8S18.1 7.4 16 7.4s-3.8 1.7-3.8 3.8c0 2.1 1.7 3.8 3.8 3.8z"/></symbol>
+                <symbol id="money" viewBox="0 0 40 40" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><style>.best1{fill:#b76c4b}</style><defs><path id="beSVGID_1_" d="M0 0h40v39.4H0z"/></defs><clipPath id="beSVGID_2_"><use xlink:href="#beSVGID_1_" overflow="visible"/></clipPath><g clip-path="url(#beSVGID_2_)"><path class="best1" d="M6.6 35c-.1-.1-.3-.2-.6-.2-.2 0-.4.1-.6.2-.1.1-.2.3-.2.5s.1.4.2.5c.1.1.3.2.6.2.2 0 .4-.1.6-.2.1-.1.2-.3.2-.5s0-.3-.2-.5zm30.1-20.9c-.1-.1-.3-.2-.6-.2-.2 0-.4.1-.6.2-.1.1-.2.3-.2.5s.1.4.2.5c.1.1.3.2.6.2.2 0 .4-.1.6-.2.1-.1.2-.3.2-.5s-.1-.4-.2-.5z"/><path class="best1" d="M39.8.2c-.2-.1-.4-.2-.6-.2H20c-.4 0-.8.3-.8.8V3l-7.4 2c-.4.1-.7.5-.6.9L15.1 20l-3.3 3.3c-.4-.6-1.1-1-1.9-1H2.3c-1.3 0-2.3 1-2.3 2.3v12.6c0 1.3 1.1 2.3 2.3 2.3h7.5c1.1 0 2-.7 2.3-1.8l.9.8c.7.6 1.6 1 2.6 1h23.6c.4 0 .8-.3.8-.8V.8c0-.2-.1-.4-.2-.6z"/></g></symbol>
+                <symbol id="takeaway" viewBox="0 0 32 32" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><style>.bkst0{fill:#b76c4b}</style><path class="bkst0" d="M2 24c-.1 0-.2 0-.3.1s-.2.2-.2.3l-.5 2v.2c0 .1 0 .1.1.2 0 .1.1.1.2.1 0 .1.1.1.2.1h1.1l.9 3.6c0 .1.1.2.2.3s.2.1.3.1h24c.1 0 .2 0 .3-.1.1-.1.2-.2.2-.3l.9-3.6h1.1c.1 0 .2 0 .2-.1.1 0 .1-.1.2-.1 0-.1.1-.1.1-.2v-.2l-.5-2c0-.1-.1-.2-.2-.3s-.2-.1-.3-.1h-1.6l-.8-3h.4c.1 0 .2 0 .3-.1.1-.1.2-.2.2-.3l.9-3.6h1.1c.1 0 .2 0 .2-.1.1 0 .1-.1.2-.1 0-.1.1-.1.1-.2v-.2l-.5-2c0-.1-.1-.2-.2-.3-.1-.1-.2-.1-.3-.1h-1.6l-.9-3.6c0-.1-.1-.2-.2-.3-.1-.1-.2-.1-.3-.1h-3.5V4.5c0-.9-.4-1.8-1-2.5-.7-.7-1.5-1-2.5-1h-8c-.9 0-1.8.4-2.5 1-.7.7-1 1.5-1 2.5V10H5c-.1 0-.2 0-.3.1-.1.1-.2.2-.2.3L3.6 14H2c-.1 0-.2 0-.3.1-.1.1-.2.2-.2.3l-.5 2v.2c0 .1 0 .1.1.2 0 .1.1.1.2.1 0 .1.1.1.2.1h1.1l.9 3.6c0 .1.1.2.2.3s.2.1.3.1h.4l-.8 3H2z"/></symbol>
+                <symbol viewBox="0 0 32 32" id="as_close" xmlns="http://www.w3.org/2000/svg"><path d="M30.87 1.77l-.64-.64a1 1 0 00-1.41 0L16 13.94 3.18 1.13a1 1 0 00-1.41 0l-.64.64a1 1 0 000 1.41L13.94 16 1.13 28.82a1 1 0 000 1.41l.64.64a1 1 0 001.41 0L16 18.06l12.82 12.82a1 1 0 001.41 0l.65-.65a1 1 0 000-1.41L18.06 16 30.88 3.18a1 1 0 00-.01-1.41z"/></symbol>
+                
+                <!-- Bootstrap Icons for Alerts -->
+                <symbol id="check-circle-fill" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                </symbol>
+                <symbol id="info-fill" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16zm.93-9.412-1 4.705c-.07.34.029.533.304.533.194 0 .487-.07.686-.246l-.088.416c-.287.346-.92.598-1.465.598-.703 0-1.002-.422-.808-1.319l.738-3.468c.064-.293.006-.399-.287-.47l-.451-.081.082-.381 2.29-.287zM8 5.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/>
+                </symbol>
+                <symbol id="exclamation-triangle-fill" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                </symbol>
+            </svg>
+        </div>
+    </head>
+    <body>
+        <!-- Inline styles to prevent FOUC (Flash of Unstyled Content) -->
+        <style>
+            /* Critical CSS to prevent FOUC */
+            body:not(.loaded) .container,
+            body:not(.loaded) .welcome-container {
+                display: none !important;
+                visibility: hidden !important;
+            }
+            .loading-overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background-color: #fff;
+                z-index: 9999;
+                display: flex !important;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                visibility: visible !important;
+            }
+        </style>
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loading-overlay">
+            <div class="loading-logo-container" id="loading-logo-container">
+                <img src="images/logo-dark.svg?v=1.3.117&t=1761137245" alt="Drazhin Logo" class="loading-logo" id="loading-logo">
+            </div>
+        </div>
+        <!-- Welcome Container - теперь находится вне основного контейнера приложения -->
+        <div id="welcome-container" class="welcome-container hidden">
+            <div class="welcome-content">
+                <img src="images/logo.svg?v=1.3.117&t=1761137245" alt="Drazhin Logo" class="welcome-logo">
+                <h1 class="welcome-title">Всегда с теплотой и заботой</h1>
+                <p class="welcome-text">
+                Свежий хлеб на закваске, круассаны и другая выпечка с доставкой по Минску, а также в фирменных точках продаж и в ресторанах наших партнеров. </p>
+            </div>
+            <button class="start-shopping-button" id="start-shopping-button">Заказать с доставкой</button>
+        </div>
+        <!-- Основной контейнер приложения, который будет скрыт на welcome screen -->
+        <div class="container hidden" id="main-page-container">
+            <!-- Логотип для всех экранов (кроме welcome, product и products) -->
+            <div class="main-page-logo-container" id="main-page-logo-container">
+                <img src="images/logo-dark.svg?v=1.3.117&t=1761137245" alt="Логотип" class="main-page-logo">
+            </div>
+            <!-- Заголовок для продуктов, корзины, оформления заказа (управляется script.js) -->
+            <h2 class="category-title hidden" id="main-category-title">Загрузка...</h2>
+            <!-- div с id="app-content" будет содержать все динамические контейнеры -->
+            <div id="app-content">
+                <!-- Categories Container -->
+                <div class="categories-container-wrapper hidden" id="categories-container">
+                    <!-- Категории будут вставляться сюда динамически -->
+                </div>
+                <div class="products-grid hidden" id="products-container">
+                    <!-- Category image header for products screen -->
+                    <div class="category-image-header" id="category-image-header">
+                        <img id="category-header-image" src="" alt="" class="category-header-img">
+                        <div class="category-header-overlay">
+                            <!-- Logo positioned over category image -->
+                            <div class="category-header-logo-container">
+                                <img src="images/logo.svg?v=1.3.117&t=1761137245" alt="Логотип" class="category-header-logo">
+                            </div>
+                            <!-- Category title centered over image -->
+                            <div class="category-header-title-container">
+                                <h2 class="category-header-title" id="category-header-title">Загрузка...</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="product-list">
+                        <!-- Карточки товаров будут вставляться сюда -->
+                    </div>
+                </div>
+                <div class="cart-container hidden" id="cart-container">
+                    <div id="cart-items-list">
+                        <!-- Элементы корзины будут вставляться сюда -->
+                    </div>
+                    <div class="cart-summary-row">
+                        <div class="clear-cart-container">
+                            <button class="clear-cart-button" id="clear-cart-button">Очистить корзину</button>
+                        </div>
+                        <div class="cart-total-container">
+                            <div class="cart-total" id="cart-total">
+                                Общая сумма: 0.00 р.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-actions-bottom">
+                        <button class="checkout-button" id="checkout-button">Оформить заказ</button>
+                    </div>
+                    <!-- ДОБАВЛЕНО: Кнопка "Продолжить покупки" -->
+                    <a href="#" class="btn-arrow--left btn--noborder bgc-t h-fc h-fc-acc-1 fc-1 fz-75 fz-sm-875 pb-25 fw-500 tt-u ls-5 d-inline-block dec-line dec-line-bottom-full dec-color-1" id="continue-shopping-button">
+                        <svg class="svg svg-arrow-back mb-50">
+                            <use xlink:href="#arrow-back"></use>
+                        </svg>
+                        <span class="ml-50">продолжить покупки</span>
+                    </a>
+                    <!-- ДОБАВЛЕНО: Кнопка "Наше меню" для пустой корзины -->
+                    <button class="menu-button hidden" id="empty-cart-menu-button">Наше меню</button>
+                </div>
+                <div class="checkout-container hidden" id="checkout-container">
+                    <form id="checkout-form" class="checkout-form" novalidate>
+                        <div class="form-group">
+                            <label for="last-name">Фамилия: <span class="required-star">*</span></label>
+                            <input type="text" id="last-name" name="lastName" maxlength="50" required>
+                            <div class="error-message" id="lastName-error">Пожалуйста, введите вашу фамилию.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="first-name">Имя: <span class="required-star">*</span></label>
+                            <input type="text" id="first-name" name="firstName" maxlength="50" required>
+                            <div class="error-message" id="firstName-error">Пожалуйста, введите ваше имя.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="middle-name">Отчество: <span class="required-star">*</span></label>
+                            <input type="text" id="middle-name" name="middleName" maxlength="50" required>
+                            <div class="error-message" id="middleName-error">Пожалуйста, введите ваше отчество.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone-number">Телефон: <span class="required-star">*</span></label>
+                            <input type="tel" id="phone-number" name="phoneNumber" placeholder="+375 (XX) XXX-XX-XX" maxlength="50" required>
+                            <div class="error-message" id="phoneNumber-error">Пожалуйста, введите корректный номер телефона.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email: <span class="required-star">*</span></label>
+                            <input type="email" id="email" name="email" maxlength="50" required>
+                            <div class="error-message" id="email-error">Пожалуйста, введите корректный Email.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery-date">Дата доставки/самовывоза: <span class="required-star">*</span></label>
+                            <div class="date-input-container">
+                                <input type="text" id="delivery-date" name="deliveryDate" placeholder="Выберите дату" readonly required>
+                                <div class="calendar-icon" id="calendar-icon">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="error-message" id="deliveryDate-error">Пожалуйста, выберите дату.</div>
+                        </div>
+                        <div class="form-group">
+                            <label>Способ получения: <span class="required-star">*</span></label>
+                            <div class="delivery-method-group">
+                                <div class="delivery-method-item">
+                                    <input type="radio" id="delivery-courier-radio" name="deliveryMethod" value="courier" checked>
+                                    <label for="delivery-courier-radio">Доставка курьером</label>
+                                </div>
+                                <div class="delivery-method-item">
+                                    <input type="radio" id="delivery-pickup-radio" name="deliveryMethod" value="pickup">
+                                    <label for="delivery-pickup-radio">Самовывоз</label>
+                                </div>
+                            </div>
+                            <div class="error-message" id="deliveryMethod-error">Пожалуйста, выберите способ получения.</div>
+                        </div>
+                        <div id="courier-delivery-fields" class="delivery-address-fields">
+                            <div class="form-group city-form-group">
+                                <label for="city">Город <span class="required-star">*</span></label>
+                                <select id="city" name="city"> 
+                                    <!-- required будет управляться JS -->
+                                    <option value="">Выберите город</option>
+                                    <option value="Минск">Минск</option>
+                                    <option value="Заславль">Заславль</option>
+                                    <option value="Тарасово">Тарасово</option>
+                                    <option value="Ратомка">Ратомка</option>
+                                </select>
+                                <div class="error-message" id="city-error">Пожалуйста, выберите город.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="address-line" style="
+                                    margin-top: 15px;
+                                ">Адрес (улица, дом, квартира): <span class="required-star">*</span></label>
+                                <input type="text" id="address-line" name="addressLine" maxlength="50" required>
+                                <div class="error-message" id="addressLine-error">Пожалуйста, введите адрес.</div>
+                            </div>
+                            <div class="form-group">
+                                <label for="comment-delivery" style="
+                                    margin-top: 15px;
+                                ">Комментарий к доставке:</label>
+                                <textarea id="comment-delivery" name="commentDelivery" rows="3" maxlength="250"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Payment Method Section -->
+                        <!-- Courier Payment Method Section -->
+                        <div id="courier-payment" class="hidden">
+                            <div class="form-group">
+                                <label>Способ оплаты: <span class="required-star">*</span></label>
+                                <div class="payment-method-group" id="payment-method-section">
+                                    <div class="payment-method-item" id="payment-cash">
+                                        <div class="payment-method-header">
+                                            <input type="radio" id="payment-cash-radio" name="paymentMethod" value="cash">
+                                            <label for="payment-cash-radio">Оплата наличными</label>
+                                        </div>
+                                        <p class="payment-description">Оплата наличными при получении товара</p>
+                                    </div>
+                                    <div class="payment-method-item" id="payment-card">
+                                        <div class="payment-method-header">
+                                            <input type="radio" id="payment-card-radio" name="paymentMethod" value="card">
+                                            <label for="payment-card-radio">Оплата картой</label>
+                                        </div>
+                                        <p class="payment-description">Оплата карточкой при получении товара</p>
+                                    </div>
+                                    <div class="payment-method-item" id="payment-erip">
+                                        <div class="payment-method-header">
+                                            <input type="radio" id="payment-erip-radio" name="paymentMethod" value="erip">
+                                            <label for="payment-erip-radio">Онлайн оплата ЕРИП</label>
+                                        </div>
+                                        <p class="payment-description">Оплата заказа онлайн через систему ЕРИП</p>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="paymentMethod-error">Пожалуйста, выберите способ оплаты.</div>
+                            </div>
+                        </div>
+                        <div id="pickup-addresses" class="hidden">
+                            <div class="form-group">
+                                <label>Выберите адрес самовывоза: <span class="required-star">*</span></label>
+                                <div class="pickup-addresses-list" id="pickup-radio-group">
+                                    <div class="pickup-address-item">
+                                        <input type="radio" name="pickupAddress" value="1" id="pickup_1" data-payments="[5]">
+                                        <label for="pickup_1">ТЦ Green City</label>
+                                    </div>
+                                    
+                                    <div class="pickup-address-item">
+                                        <input type="radio" name="pickupAddress" value="2" id="pickup_2" data-payments="[5]">
+                                        <label for="pickup_2">ТЦ Замок</label>
+                                    </div>
+                                    
+                                    <div class="pickup-address-item">
+                                        <input type="radio" name="pickupAddress" value="3" id="pickup_3" data-payments="[5]">
+                                        <label for="pickup_3">Новая Боровая</label>
+                                    </div>
+                                    
+                                    <div class="pickup-address-item">
+                                        <input type="radio" name="pickupAddress" value="5" id="pickup_5" data-payments="[5]">
+                                        <label for="pickup_5">ул. Л. Беды 26</label>
+                                    </div>
+                                    
+                                    <div class="pickup-address-item">
+                                        <input type="radio" name="pickupAddress" value="8" id="pickup_8" data-payments="[5]">
+                                        <label for="pickup_8">Минск Мир, ул. Лученка 1</label>
+                                    </div>
+                                    
+                                    <div class="pickup-address-item">
+                                        <input type="radio" name="pickupAddress" value="6" id="pickup_6" data-payments="[5]">
+                                        <label for="pickup_6">Маяк Минска – ул. Мстиславца 8</label>
+                                    </div>
+                                    
+                                    <div class="pickup-address-item">
+                                        <input type="radio" name="pickupAddress" value="9" id="pickup_9" data-payments="[5]">
+                                        <label for="pickup_9">ЖК Пирс, а/г Ратомка Морской риф 1/4</label>
+                                    </div>
+                                    
+                                    <div class="pickup-address-item">
+                                        <input type="radio" name="pickupAddress" value="10" id="pickup_10" data-payments="[5]">
+                                        <label for="pickup_10">ул. Нововиленская, 45</label>
+                                    </div>
+                                    
+                                    <div class="pickup-address-item">
+                                        <input type="radio" name="pickupAddress" value="7" id="pickup_7" data-payments="[5]">
+                                        <label for="pickup_7">г. Заславль</label>
+                                    </div>
+                                </div>
+                                <div class="error-message" id="pickupAddress-error">Пожалуйста, выберите адрес самовывоза.</div>
+                            </div>
+                            
+                            <!-- Green city -->
+                            <div id="pickup-block_1" class="toHide pickup-details" style="display: none">
+                                <p><span class="ff-2">Адрес пункта самовывоза:</span> г. Минск, ул. Притыцкого, 156, напротив 7-8 касс</p>
+                                <p><span class="ff-2">Время работы:</span> пн-вс. 10:00 - 22:00</p>
+                            </div>
+                            
+                            <!-- Замок -->
+                            <div id="pickup-block_2" class="toHide pickup-details" style="display: none">
+                                <p><strong>Адрес пункта самовывоза:</strong> г. Минск, пр-т.Победителей, 65, 1-й этаж, на углу магазина "Ив Роше"</p>
+                                <p><strong>Время работы:</strong> пн-вс. 10:00 - 22:00</p>
+                            </div>
+                            
+                            <!-- Новая Боровая -->
+                            <div id="pickup-block_3" class="toHide pickup-details" style="display: none">
+                                <p><strong>Адрес пункта самовывоза:</strong> Копище, ул.Авиационная, 8</p>
+                                <p><strong>Время работы:</strong> пн-вс. 08:30 - 22:00</p>
+                            </div>
+                            
+                            <!-- Арена Сити -->
+                            <div id="pickup-block_5" class="toHide pickup-details" style="display: none">
+                                <p><strong>Адрес пункта самовывоза:</strong> Минск, ул. Л.Беды, 26, внутри помещения винного магазина WINE&SPIRITS</p>
+                                <p><strong>Время работы:</strong> пн-вс. с 09-00 до 21-00</p>
+                            </div>
+                            
+                            <!-- Маяк -->
+                            <div id="pickup-block_6" class="toHide pickup-details" style="display: none">
+                                <p><strong>Адрес пункта самовывоза:</strong> г. Минск, ул. Мстиславца, 8, вход со двора напротив детской площадки, рядом с 3 подъездом жилого дома</p>
+                                <p><strong>Время работы:</strong> пн-вс. с 8:30 до 21:00</p>
+                            </div>
+                            
+                            <!-- Мир -->
+                            <div id="pickup-block_7" class="toHide pickup-details" style="display: none">
+                                <p><strong>Адрес пункта самовывоза:</strong> г. Заславль, ул. Вокзальная, 11, железнодорожная станция "Беларусь"</p>
+                                <p><strong>Время работы:</strong> ежедневно с 7-00 до 19-00</p>
+                            </div>
+                            
+                            <!-- Маяк Минск -->
+                            <div id="pickup-block_8" class="toHide pickup-details" style="display: none">
+                                <p><strong>Адрес пункта самовывоза:</strong> г. Минск, ул. Лученка, 1, внутри помещения винного магазина WINE&SPIRITS</p>
+                                <p><strong>Время работы:</strong> ежедневно с 9:30 до 21:30</p>
+                            </div>
+                            
+                            <!-- Пирс -->
+                            <div id="pickup-block_9" class="toHide pickup-details" style="display: none">
+                                <p><strong>Адрес пункта самовывоза:</strong> а/г Ратомка ул. Морской риф 1/4, вход со стороны улицы вверх по лестнице на второй этаж.</p>
+                                <p><strong>Время работы:</strong> пн-вс. с 8:00 до 20:00</p>
+                            </div>
+                            
+                            <!-- Нововиленская-->
+                            <div id="pickup-block_10" class="toHide pickup-details" style="display: none">
+                                <p><strong>Адрес пункта самовывоза:</strong> г. Минск, ул. Нововиленская 45.</p>
+                                <p><strong>Время работы:</strong> пн-вс. с 8:00 до 20:00</p>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="comment-pickup">Комментарий к самовывозу:</label>
+                                <textarea id="comment-pickup" name="commentPickup" rows="3" maxlength="250"></textarea>
+                            </div>
+                            
+                            <!-- Payment Method Section for Pickup -->
+                            <div class="form-group">
+                                <label>Способ оплаты: <span class="required-star">*</span></label>
+                                <div class="payment-method-group" id="payment-method-section-pickup">
+                                <div class="payment-method-item" id="payment-erip-pickup">
+                                    <div class="payment-method-header">
+                                        <input type="radio" id="payment-erip-radio-pickup" name="paymentMethodPickup" value="erip" checked>
+                                        <label for="payment-erip-radio-pickup">Онлайн оплата ЕРИП</label>
+                                    </div>
+                                    <p class="payment-description">Оплата заказа онлайн через систему ЕРИП</p>
+                                </div>
+                            </div>
+                            <div class="error-message" id="paymentMethodPickup-error">Пожалуйста, выберите способ оплаты.</div>
+                            </div>
+                        </div>
+                        <!-- Новые текстовые блоки для условий доставки -->
+                        <div id="courier-text" class="delivery-info-text hidden">
+                            <p class="courier-info-black">Минимальная сумма заказа для доставки курьером - 70 рублей.</p>
+                            <p class="courier-info-red">В праздничные и предпраздничные дни - 200 рублей.</p>
+                            <p class="courier-info-red">Доставка осуществляется ежедневно во временном промежутке с 12.30 до 17.00 за исключением праздничных дней.</p>
+                        </div>
+                        <div id="pickup-text" class="delivery-info-text hidden">
+                            <p class="pickup-info-black">Заказ на самовывоз оформляется в день покупки и формируется после произведения оплаты посредством системы ЕРИП. Время готовности заказа и его поступление в пункт самовывоза можно уточнить по телефону <a href="tel:+375291172577">+375 (29) 117-25-77</a></p>
+                        </div>
+                        
+                        <!-- Чекбокс сохранения данных для последующих заказов -->
+                        <div class="form-group save-data-group">
+                            <div class="save-data-container" id="save-data-container">
+                                <input type="checkbox" id="save-customer-data" name="saveCustomerData" checked>
+                                <label for="save-customer-data" class="save-data-label">
+                                    Сохранить мои данные для последующих заказов.
+                                </label>
+                            </div>
+                            <div class="save-data-description">
+                                Персональные данные будут сохранены и храниться только на вашем устройстве.
+                            </div>
+                        </div>
+                        
+                        <!-- Чекбокс согласия на обработку персональных данных -->
+                        <div class="form-group privacy-consent-group">
+                            <div class="privacy-consent-container" id="privacy-consent-container">
+                                <input type="checkbox" id="privacy-consent" name="privacyConsent" required>
+                                <label for="privacy-consent" class="privacy-consent-label">
+                                    <span class="required-star">*</span> Я согласен/согласна на обработку моих персональных данных.
+                                </label>
+                            </div>
+                            <div class="error-message" id="privacyConsent-error">Необходимо согласие на обработку персональных данных.</div>
+                        </div>
+                        
+                        <!-- Reserved space for minimum order message to prevent layout jumps -->
+                        <div id="minimum-order-message" class="error-message">
+                            Сумма заказа менее 70 р.
+                        </div>
+                        
+                        <button type="submit" class="submit-order-button">Сделать заказ</button>
+                    </form>
+                    <div class="cart-actions-checkout">
+                        <a href="#" class="btn-arrow--left btn--noborder bgc-t h-fc h-fc-acc-1 fc-1 fz-75 fz-sm-875 pb-25 fw-500 tt-u ls-5 d-inline-block dec-line dec-line-bottom-full dec-color-1" id="back-from-checkout-to-cart">
+                            <svg class="svg svg-arrow-back mb-50">
+                                <use xlink:href="#arrow-back"></use>
+                            </svg>
+                            <span class="ml-50">Назад к корзине</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Screen - moved inside main container to appear within border/frame -->
+            <div class="product-screen hidden" id="product-screen">
+                <div id="product-screen-body">
+                    <!-- Содержимое экрана продукта будет заполняться динамически -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Calendar overlay moved outside of scrollable container to avoid iOS rendering issues -->
+        <div class="calendar-overlay" id="calendar-overlay">
+            <div class="calendar-popup">
+                <div class="calendar-header">
+                    <h3 class="calendar-month-year" id="calendar-month-year">Декабрь 2024</h3>
+                    <button type="button" class="calendar-close" id="calendar-close">&times;</button>
+                </div>
+                <div class="calendar-body">
+                    <div class="calendar-weekdays">
+                        <div class="calendar-weekday workday">Пн</div>
+                        <div class="calendar-weekday workday">Вт</div>
+                        <div class="calendar-weekday workday">Ср</div>
+                        <div class="calendar-weekday workday">Чт</div>
+                        <div class="calendar-weekday workday">Пт</div>
+                        <div class="calendar-weekday weekend">Сб</div>
+                        <div class="calendar-weekday weekend">Вс</div>
+                    </div>
+                    <div class="calendar-dates" id="calendar-dates">
+                        <!-- Calendar dates will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Removed product screen from outside container -->
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js?v=1.3.117&t=1761137245"></script>
+    <!-- Подключение внешнего JavaScript файла -->
+            <script src="/bot-app/script.js?v=1.3.117&t=1761137245"></script>
+</body>
+</html>

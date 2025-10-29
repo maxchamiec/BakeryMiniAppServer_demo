@@ -1,0 +1,70 @@
+{
+  "graph": {
+    "nodes": {
+      "bakery-server": {
+        "name": "bakery-server",
+        "type": "app",
+        "data": {
+          "root": ".",
+          "name": "bakery-server",
+          "includedScripts": [],
+          "tags": [
+            "npm:private",
+            "python",
+            "telegram-bot",
+            "bakery"
+          ],
+          "metadata": {
+            "targetGroups": {},
+            "description": "Bakery Mini App Server with Telegram Bot",
+            "js": {
+              "packageName": "bakery-mini-app-server",
+              "packageVersion": "1.0.0",
+              "isInPackageManagerWorkspaces": true
+            }
+          },
+          "targets": {
+            "build": {
+              "executor": "nx:run-commands",
+              "options": {
+                "command": "echo 'Building Bakery Server...'"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "test": {
+              "executor": "nx:run-commands",
+              "options": {
+                "command": "python -m pytest tests/ -v"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "lint": {
+              "executor": "nx:run-commands",
+              "options": {
+                "command": "python -m flake8 bot/"
+              },
+              "configurations": {},
+              "parallelism": true
+            },
+            "format": {
+              "executor": "nx:run-commands",
+              "options": {
+                "command": "python -m black --check bot/"
+              },
+              "configurations": {},
+              "parallelism": true
+            }
+          },
+          "sourceRoot": ".",
+          "projectType": "application",
+          "implicitDependencies": []
+        }
+      }
+    },
+    "dependencies": {
+      "bakery-server": []
+    }
+  }
+}

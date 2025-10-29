@@ -1,0 +1,7 @@
+{
+  "installation": {
+    "version": "22.0.1"
+  },
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "nxCloudId": "68f9b98387059b71b3bb0724"
+}
