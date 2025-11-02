@@ -54,7 +54,7 @@ pydantic_core==2.14.6
 pyflakes==3.4.0
 Pygments==2.19.2
 pyparsing==3.2.5
-python-dotenv==1.0.0
+python-dotenv==1.2.1
 python-socks==2.4.3
 PyYAML==6.0.3
 requests==2.32.5
