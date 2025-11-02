@@ -44,7 +44,7 @@ pip-api==0.0.34
 pip-requirements-parser==32.0.1
 pip_audit==2.9.0
 platformdirs==4.5.0
-propcache==0.3.2
+propcache==0.4.1
 py-serializable==2.1.0
 pycares==4.11.0
 pycodestyle==2.14.0
